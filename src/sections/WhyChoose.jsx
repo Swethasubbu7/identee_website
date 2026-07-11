@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import * as Icons from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
-import { WHY_CHOOSE } from "../data/whyChoose";
+import { WHY_CHOOSE } from "../data/whychoose";
 
 export default function WhyChoose() {
   return (
