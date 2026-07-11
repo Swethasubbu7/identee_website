@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1d1a17;
+  --color-paper: #f8f5ee;
+  --color-bone: #efe6d7;
+  --color-sand: #f4efe5;
+  --color-card: #ffffff;
+  --color-line: #ddd3c3;
+  --color-muted: #6d665e;
+
+  --color-clay: #c89a52;
+  --color-clayLight: #d8b06a;
+  --color-clayDeep: #b88643;
+
+  --color-accent: #a77839;
+  --color-btn: #222222;
+  --color-btnHover: #3b322c;
+  --color-espresso: #2e2620;
+
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --letter-spacing-widest2: 0.28em;
+
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: #c89a52;
+  color: #1d1a17;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f5ee;
+}
+::-webkit-scrollbar-thumb {
+  background: #c89a52;
+  border: 2px solid #f8f5ee;
+  border-radius: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid #c89a52;
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Small gold tick used before eyebrows for an editorial, luxury cue */
+.eyebrow-mark {
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, #c89a52, #d8b06a);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* Marquee wordmark signature */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Gold swoosh underline signature, echoes the logo mark */
+.swoosh-underline {
+  position: relative;
+  display: inline-block;
+}
+.swoosh-underline::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -0.06em;
+  height: 0.07em;
+  background: linear-gradient(90deg, #c89a52 0%, #d8b06a 55%, #c89a52 100%);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.swoosh-underline.in-view::after {
+  transform: scaleX(1);
+}
+
+/* Subtle warm grain, used sparingly on dark/espresso sections */
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Glassmorphism navbar state, warm white + hairline gold border */
+.glass-nav {
+  background: rgba(248, 245, 238, 0.78);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid rgba(200, 154, 82, 0.28);
+}
+
+/* Soft luxury gradient wash, used behind hero copy and section backdrops */
+.warm-wash {
+  background:
+    radial-gradient(
+      120% 140% at 15% 0%,
+      rgba(216, 176, 106, 0.16) 0%,
+      rgba(216, 176, 106, 0) 55%
+    ),
+    var(--color-paper);
+}
+
+/* Gold ripple micro-interaction for primary buttons */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.btn-ripple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle,
+    rgba(216, 176, 106, 0.55) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s ease;
+}
+.btn-ripple:active::after {
+  opacity: 1;
+  transform: scale(1.6);
+  transition: 0s;
+}
+
+/* Gentle float used for hero badge chips */
+@keyframes float-badge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.float-badge {
+  animation: float-badge 5.5s ease-in-out infinite;
+}
